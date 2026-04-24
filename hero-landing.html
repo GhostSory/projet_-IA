@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diarrassouba Nayerehoua — Portfolio</title>
+
+  <!-- Google Fonts — Amélioration manuelle : remplacement de la police par défaut
+       de Lovable (Inter) par Syne (display) + Outfit (corps) pour un rendu
+       plus personnel et mémorable. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & BASE ───────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Thème couleurs personnalisé dans Lovable */
+      --bg:         #07090f;
+      --bg-card:    #0f1320;
+      --primary:    #3d6bff;
+      --primary-glow: rgba(61, 107, 255, 0.35);
+      --secondary:  #00e5c3;
+      --text:       #e8eaf2;
+      --muted:      #7a7f9a;
+      --border:     rgba(255,255,255,0.07);
+
+      /* Amélioration manuelle : lettre-espacement et hauteur de ligne ajustés
+         pour une meilleure lisibilité et un meilleur rythme typographique */
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'Outfit', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── GRILLE DE FOND (décoration) ───────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
+    }
+
+    /* Halo lumineux derrière le héros */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 500px;
+      background: radial-gradient(ellipse, var(--primary-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HERO ───────────────────────────────────── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero__inner {
+      max-width: 760px;
+      width: 100%;
+    }
+
+    /* Badge d'intro */
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 2rem;
+
+      /* Animation entrée */
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+      animation-delay: 0.1s;
+    }
+
+    .hero__badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--secondary);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    /* Nom principal — Amélioration manuelle : letter-spacing négatif
+       (-0.03em) et line-height serré (0.95) pour un impact typographique
+       fort, absents du rendu par défaut de Lovable */
+    .hero__name {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+      animation-delay: 0.25s;
+    }
+
+    .hero__name-accent {
+      color: var(--primary);
+    }
+
+    /* Sous-titre — Amélioration manuelle : espacement (margin-top: 1.4rem)
+       et font-weight 300 pour créer un contraste avec le nom en 800 */
+    .hero__subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-top: 1.4rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    /* Séparateur décoratif */
+    .hero__divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2.5rem 0;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+      animation-delay: 0.55s;
+    }
+
+    .hero__divider-line {
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .hero__divider-icon {
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--primary);
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    /* Bouton CTA */
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 36px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+
+      /* Amélioration manuelle : lettre-espacement 0.04em ajouté
+         pour un bouton plus soigné */
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition:
+        background 0.2s,
+        transform 0.15s,
+        box-shadow 0.2s;
+
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+      animation-delay: 0.7s;
+    }
+
+    .hero__cta:hover {
+      background: #5a7fff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px var(--primary-glow);
+    }
+
+    .hero__cta:active {
+      transform: translateY(0);
+    }
+
+    .hero__cta-arrow {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .hero__cta:hover .hero__cta-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Compteurs en bas */
+    .hero__stats {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1.5rem, 5vw, 4rem);
+      margin-top: 5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+      animation-delay: 0.9s;
+    }
+
+    .stat__number {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .stat__label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Animation globale */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 480px) {
+      .hero__stats { gap: 2rem; }
+      .hero__cta   { padding: 13px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── SECTION HÉROS ──────────────────────────── -->
+  <section class="hero">
+    <div class="hero__inner">
+
+      <!-- Badge -->
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        Disponible pour des projets
+      </div>
+
+      <!-- Nom -->
+      <h1 class="hero__name">
+        Diarrassouba<br>
+        <span class="hero__name-accent">Nayerehoua</span>
+      </h1>
+
+      <!-- Sous-titre -->
+      <p class="hero__subtitle">
+        Graphiste certifié & développeur frontend en devenir — je donne vie à des interfaces qui allient sens du détail visuel et code rigoureux.
+      </p>
+
+      <!-- Séparateur -->
+      <div class="hero__divider">
+        <div class="hero__divider-line"></div>
+        <div class="hero__divider-icon"></div>
+        <div class="hero__divider-line"></div>
+      </div>
+
+      <!-- CTA principal -->
+      <a href="#projets" class="hero__cta">
+        Voir mes projets
+        <span class="hero__cta-arrow">→</span>
+      </a>
+
+      <!-- Statistiques -->
+      <div class="hero__stats">
+        <div>
+          <p class="stat__number">3+</p>
+          <p class="stat__label">Projets web</p>
+        </div>
+        <div>
+          <p class="stat__number">2</p>
+          <p class="stat__label">Disciplines</p>
+        </div>
+        <div>
+          <p class="stat__number">∞</p>
+          <p class="stat__label">Curiosité</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
